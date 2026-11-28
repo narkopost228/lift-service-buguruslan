@@ -52,7 +52,6 @@ $result = mysqli_query($connect, $query);
                 <table>
                     <thead>
                         <tr>
-                            <!-- Колонка ID убрана -->
                             <th>Лифт</th>
                             <th>Описание</th>
                             <th>Заявитель</th>
@@ -64,9 +63,15 @@ $result = mysqli_query($connect, $query);
                     <tbody>
                         <?php while($row = mysqli_fetch_assoc($result)): ?>
                         <tr>
-                            <!-- Вывод ID убран -->
                             <td><?= htmlspecialchars($row['Место']) ?></td>
-                            <td><?= htmlspecialchars($row['Описание']) ?></td>
+                            <td>
+                                <?= htmlspecialchars($row['Описание']) ?>
+                                <!-- Ссылка на фото, если оно есть -->
+                                <?php if (!empty($row['Путь_к_фото'])): ?>
+                                    <br>
+                                    <a href="<?= htmlspecialchars($row['Путь_к_фото']) ?>" target="_blank" style="color: var(--btn-main); font-size: 12px; font-weight: bold;">📷 Посмотреть фото</a>
+                                <?php endif; ?>
+                            </td>
                             <td><?= htmlspecialchars($row['Заявитель']) ?></td>
                             <td><?= $row['Механик'] ? htmlspecialchars($row['Механик']) : '<i>Не назначен</i>' ?></td>
                             <td><?= date('d.m.Y H:i', strtotime($row['Дата_создания'])) ?></td>
