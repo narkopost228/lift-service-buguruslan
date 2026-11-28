@@ -73,7 +73,14 @@ $result = mysqli_query($connect, $query);
                         <?php while($row = mysqli_fetch_assoc($result)): ?>
                         <tr>
                             <td><?= htmlspecialchars($row['Место']) ?></td>
-                            <td><?= htmlspecialchars($row['Описание']) ?></td>
+                            <td>
+                                <?= htmlspecialchars($row['Описание']) ?>
+                                <!-- Ссылка на фото, если оно есть -->
+                                <?php if (!empty($row['Путь_к_фото'])): ?>
+                                    <br>
+                                    <a href="<?= htmlspecialchars($row['Путь_к_фото']) ?>" target="_blank" style="color: var(--btn-main); font-size: 12px; font-weight: bold;">📷 Посмотреть фото</a>
+                                <?php endif; ?>
+                            </td>
                             <td><?= htmlspecialchars($row['Заявитель']) ?></td>
                             <td style="font-weight: bold; white-space: nowrap;"><?= !empty($row['Телефон']) ? htmlspecialchars($row['Телефон']) : 'Нет номера' ?></td>
                             <td><?= date('d.m.Y H:i', strtotime($row['Дата_создания'])) ?></td>
